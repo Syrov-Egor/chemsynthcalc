@@ -159,9 +159,9 @@ def test_custom_oxide_percent_2():
 
 def test_wrong_custom_oxide_percent():
     with pytest.raises(ValueError):
-        ChemicalFormula("BaFeO4", "Fe3O4I2").oxide_percent
+        _ = ChemicalFormula("BaFeO4", "Fe3O4I2").oxide_percent
 
 
 def test_wrong_custom_oxide_percent_2():
     with pytest.raises(ValueError):
-        ChemicalFormula("BaFeO4", "Fe3I4").oxide_percent
+        _ = ChemicalFormula("BaFeO4", "Fe3I4").oxide_percent

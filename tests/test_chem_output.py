@@ -48,9 +48,7 @@ def test_formula_name_generation() -> None:
     assert (
         ChemicalOutput(
             formula_output, print_precision=4, obj="ChemicalFormula"
-        )._generate_filename(  # type: ignore
-            file_type
-        )[:11]
+        )._generate_filename(file_type)[:11]
         == f"CSC_ChemicalFormula_{formula}_{time.time_ns()}.{file_type}"[:11]
     )
 
@@ -130,9 +128,7 @@ def test_reaction_name_generation() -> None:
     assert (
         ChemicalOutput(
             reaction_output, print_precision=4, obj="ChemicalReaction"
-        )._generate_filename(  # type: ignore
-            file_type
-        )[:11]
+        )._generate_filename(file_type)[:11]
         == f"CSC_ChemicalReaction_{reaction}_{time.time_ns()}.{file_type}"[:11]
     )
 

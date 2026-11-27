@@ -39,10 +39,9 @@ class Reaction:
             Separator string if separator is found, empty string if not
         """
         for separator in self.possible_reaction_separators:
-            if self.reaction.find(separator) != -1:
-                if (
-                    self.reaction.split(separator)[1] != ""
-                    and self.reaction.split(separator)[0] != ""
-                ):
-                    return separator
+            if self.reaction.find(separator) != -1 and (
+                self.reaction.split(separator)[1] != ""
+                and self.reaction.split(separator)[0] != ""
+            ):
+                return separator
         return ""

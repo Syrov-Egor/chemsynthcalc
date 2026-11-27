@@ -30,7 +30,7 @@ class ChemicalReactionMatrix:
         for element in self._elements:
             row: list[float] = []
             for compound in self._parsed_formulas:
-                if element in compound.keys():
+                if element in compound:
                     row.append(compound[element])
                 else:
                     row.append(0.0)

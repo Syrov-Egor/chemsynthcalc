@@ -27,17 +27,17 @@ def test_str() -> None:
 
 
 def test_calculated_target() -> None:
-    assert ChemicalReaction(reaction, target=-1)._calculated_target == 1  # type: ignore
+    assert ChemicalReaction(reaction, target=-1)._calculated_target == 1
 
 
 def test_wrong_target_high() -> None:
     with pytest.raises(IndexError):
-        ChemicalReaction(reaction, target=4)._calculated_target  # type: ignore
+        _ = ChemicalReaction(reaction, target=4)._calculated_target
 
 
 def test_wrong_target_low() -> None:
     with pytest.raises(IndexError):
-        ChemicalReaction(reaction, target=-3)._calculated_target  # type: ignore
+        _ = ChemicalReaction(reaction, target=-3)._calculated_target
 
 
 def test_molar_masses() -> None:
@@ -67,7 +67,7 @@ def test_normalized_coefficients() -> None:
 
 
 def test_is_balanced() -> None:
-    ChemicalReaction(reaction).normalized_coefficients
+    _ = ChemicalReaction(reaction).normalized_coefficients
     assert ChemicalReaction(reaction).is_balanced == True
 
 
