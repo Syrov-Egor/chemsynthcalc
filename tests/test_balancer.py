@@ -1,8 +1,10 @@
-import pytest
-import csv
 import ast
-from chemsynthcalc.chemical_reaction import ChemicalReaction
+import csv
+
+import pytest
+
 from chemsynthcalc.balancer import Balancer
+from chemsynthcalc.chemical_reaction import ChemicalReaction
 
 
 def test_balancer_wrong_precision():

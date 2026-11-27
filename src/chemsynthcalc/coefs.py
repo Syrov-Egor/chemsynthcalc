@@ -2,13 +2,13 @@ import numpy as np
 import numpy.typing as npt
 
 from .balancer import Balancer
-from .reaction_decomposer import ReactionDecomposer
 from .chem_errors import (
-    NoSuchMode,
-    ReactionNotBalanced,
     BadCoeffiecients,
+    NoSuchMode,
     ReactantProductDifference,
+    ReactionNotBalanced,
 )
+from .reaction_decomposer import ReactionDecomposer
 from .utils import to_integer
 
 
@@ -54,7 +54,6 @@ class Coefficients:
             [NoSuchMode][chemsynthcalc.chem_errors.NoSuchMode] if there is no mode with that name
         """
         match self.mode:
-
             case "force":
                 return (
                     to_integer(self.decomposed_reaction.initial_coefficients),

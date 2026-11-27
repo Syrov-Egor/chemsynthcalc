@@ -1,13 +1,13 @@
 import pytest
 
+from chemsynthcalc.chem_errors import (
+    BadCoeffiecients,
+    NoSuchMode,
+    ReactantProductDifference,
+    ReactionNotBalanced,
+)
 from chemsynthcalc.chemical_reaction import ChemicalReaction
 from chemsynthcalc.coefs import Coefficients
-from chemsynthcalc.chem_errors import (
-    ReactionNotBalanced,
-    NoSuchMode,
-    BadCoeffiecients,
-    ReactantProductDifference,
-)
 
 
 def test_force_mode():

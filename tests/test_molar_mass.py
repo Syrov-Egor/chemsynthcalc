@@ -1,7 +1,7 @@
 import pytest
 
-from chemsynthcalc.molar_mass import MolarMassCalculation
 from chemsynthcalc.chemical_formula import ChemicalFormula
+from chemsynthcalc.molar_mass import MolarMassCalculation
 
 molar_mass_test_data: list[tuple[dict[str, float], float]] = [
     ({"H": 2.0, "O": 1.0}, 18.015),

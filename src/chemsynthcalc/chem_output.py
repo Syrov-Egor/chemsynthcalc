@@ -1,6 +1,6 @@
+import json
 import sys
 import time
-import json
 
 import numpy as np
 
@@ -80,13 +80,9 @@ class ChemicalOutput:
             String of a filename
         """
         if self.obj == "ChemicalFormula":
-            filename: str = (
-                f"CSC_{self.obj}_{self.output.get('formula')}_{time.time_ns()}.{file_type}"
-            )
+            filename: str = f"CSC_{self.obj}_{self.output.get('formula')}_{time.time_ns()}.{file_type}"
         else:
-            filename: str = (
-                f"CSC_{self.obj}_{self.output.get('target')}_{time.time_ns()}.{file_type}"
-            )
+            filename: str = f"CSC_{self.obj}_{self.output.get('target')}_{time.time_ns()}.{file_type}"
 
         return filename
 

@@ -1,4 +1,4 @@
-from chemsynthcalc.utils import round_dict_content, to_integer, find_gcd, find_lcm
+from chemsynthcalc.utils import find_gcd, find_lcm, round_dict_content, to_integer
 
 
 def test_round_dict_content():
