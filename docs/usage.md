@@ -39,7 +39,7 @@ reaction = ChemicalReaction(
     mode = "balance" # mode of coefficients calculations,
 )
 
-reaction.print_results(print_rounding_order=4)
+reaction.print_results(print_precision=4)
 # assuming we use analytical balances with 4 digits presicion
 ```
 

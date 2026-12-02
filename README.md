@@ -55,7 +55,7 @@ Now, we can create a chemical reaction object of the `ChemicalReaction` class, w
 
 Now, to perform the automatic calculation, all we need to do is to put:
 ``` Python
->>> reaction.print_results(print_rounding_order=4) 
+>>> reaction.print_results(print_precision=4) 
 # assuming that we use analytical balances with 4 digit presicion
 ```
 
