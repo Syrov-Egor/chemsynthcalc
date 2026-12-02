@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from fractions import Fraction
 
 import numpy as np
@@ -30,7 +31,7 @@ class Balancer(BalancingAlgorithms):
         round_precision: int,
         intify: bool = True,
     ) -> None:
-        super().__init__(matrix, separator_pos)
+        super().__init__(matrix, separator_pos, tolerance=1e-8)
 
         if round_precision > 0:
             self.round_precision: int = round_precision
@@ -46,11 +47,25 @@ class Balancer(BalancingAlgorithms):
     def __repr__(self) -> str:
         return f"Balancer({self.reaction_matrix}, {self.separator_pos}, {self.round_precision}, {self.intify})"
 
+    def _reaction_rank_and_nullity(self) -> tuple[int, int]:
+        """Return the rank and nullity of the complete reaction matrix."""
+        return self._rank_and_nullity(self.reaction_matrix)
+
+    def _reactant_rank(self) -> int:
+        """Return the rank of the reactant half of the reaction matrix."""
+        return self._matrix_rank(self.reactant_matrix)
+
     def _intify_coefficients(
-        self, coefficients: list[float], limit: int
+        self, coefficients: Sequence[float], limit: int
     ) -> list[float | int] | list[int]:
         """
         Reduce the coefficients to integers by finding the greatest common divider.
+
+        The conversion is all-or-nothing: if a coefficient is not finite, would
+        make the least common multiple too large, flips sign, or ends up
+        negative or above ``limit``, the input coefficients are returned
+        unchanged. This keeps correct floats instead of producing wrong
+        integers.
 
         Parameters:
             coefficients (list): List of coefficients to intify
@@ -59,26 +74,40 @@ class Balancer(BalancingAlgorithms):
         Returns:
             A list of intified coefficients
         """
-        initial_coefficients = coefficients
-        frac = [Fraction(x).limit_denominator() for x in coefficients]
-        vals = [
-            int(
-                fr.numerator
-                * find_lcm([fr.denominator for fr in frac])
-                / fr.denominator
-            )
-            for fr in frac
-        ]
-        coefficients = [int(val / find_gcd(vals)) for val in vals]
-        if any(x > limit for x in coefficients):
+        initial_coefficients = list(coefficients)
+
+        fractions: list[Fraction] = []
+        for coefficient in coefficients:
+            if not np.isfinite(coefficient):
+                return initial_coefficients
+            fractions.append(Fraction(float(coefficient)).limit_denominator())
+
+        lcm = find_lcm([fraction.denominator for fraction in fractions])
+        if lcm <= 0 or lcm > 1e15:
             return initial_coefficients
-        return coefficients
+
+        values = [
+            fraction.numerator * (lcm // fraction.denominator)
+            for fraction in fractions
+        ]
+        if any(value < 0 for value in values):
+            return initial_coefficients
+
+        gcd = find_gcd(values)
+        if gcd == 0:
+            return initial_coefficients
+
+        intified = [int(value // gcd) for value in values]
+        if any(value < 0 or value > limit for value in intified):
+            return initial_coefficients
+
+        return intified
 
     @staticmethod
     def is_reaction_balanced(
         reactant_matrix: npt.NDArray[np.float64],
         product_matrix: npt.NDArray[np.float64],
-        coefficients: list[float] | list[int],
+        coefficients: Sequence[float] | npt.NDArray[np.float64],
         tolerance: float = 1e-8,
     ) -> bool:
         """
@@ -121,6 +150,45 @@ class Balancer(BalancingAlgorithms):
             np.allclose(reactants.sum(axis=0), products.sum(axis=0), rtol=tolerance)
         )
 
+    def _valid_result(
+        self,
+        coefficients: Sequence[float] | npt.NDArray[np.float64],
+        matr_length: int,
+    ) -> bool:
+        """Check coefficient count, positivity and balance."""
+        return (
+            len(coefficients) == matr_length
+            and all(value > 0 for value in coefficients)
+            and self.is_reaction_balanced(
+                self.reactant_matrix,
+                self.product_matrix,
+                coefficients,
+                self.tolerance,
+            )
+        )
+
+    def _finalize_coefficients(
+        self, coefficients: npt.ArrayLike
+    ) -> list[float | int] | list[int]:
+        """Round, validate and, when requested, intify raw algorithm output."""
+        rounded = np.round(
+            np.asarray(coefficients, dtype=np.float64),
+            decimals=self.round_precision + 2,
+        )
+        matr_length = self.reaction_matrix.shape[1]
+
+        if not self._valid_result(rounded, matr_length):
+            raise BalancingError("Wrong coefficients")
+
+        result: list[float | int] | list[int] = rounded.tolist()
+
+        if self.intify:
+            intified = self._intify_coefficients(result, self.coef_limit)
+            if self._valid_result(intified, matr_length):
+                result = intified
+
+        return result
+
     def _calculate_by_method(self, method: str) -> list[float | int] | list[int]:
         """
         Compute the coefficients list by a specific method.
@@ -139,50 +207,39 @@ class Balancer(BalancingAlgorithms):
             raise ValueError(f"No method {method}")
 
         try:
+            rank, nullity = self._reaction_rank_and_nullity()
+
             match method:
                 case "inv":
-                    coefficients: list[float] = np.round(
-                        self._inv_algorithm(), decimals=self.round_precision
-                    ).tolist()
+                    coefficients: npt.NDArray[np.float64] = self._inv_algorithm(
+                        rank, nullity
+                    )
 
                 case "gpinv":
-                    coefficients = np.round(
-                        self._gpinv_algorithm(), decimals=self.round_precision + 2
-                    ).tolist()
+                    coefficients = self._gpinv_algorithm(rank, nullity)
 
                 case "ppinv":
-                    coefficients = np.round(
-                        self._ppinv_algorithm(), decimals=self.round_precision + 2
-                    ).tolist()
+                    coefficients = self._ppinv_algorithm(
+                        rank, nullity, self._reactant_rank()
+                    )
 
                 case _:  # "comb"
-                    res: npt.NDArray[np.int32] | None = self._comb_algorithm()
-                    if res is None:
+                    comb_result = self._comb_algorithm()
+                    if comb_result is None:
                         raise BalancingError(
                             f"Can't balance reaction by {method} method"
                         )
-                    return res.tolist()
+                    coefficients = comb_result
 
-            if (
-                Balancer.is_reaction_balanced(
-                    self.reactant_matrix, self.product_matrix, coefficients
-                )
-                and all(x > 0 for x in coefficients)
-                and len(coefficients) == self.reaction_matrix.shape[1]
-            ):
-                if self.intify:
-                    intified = self._intify_coefficients(coefficients, self.coef_limit)
-                    if all(x < self.coef_limit for x in intified):
-                        return intified
-                    else:
-                        return coefficients
-                else:
-                    return coefficients
-            else:
-                raise BalancingError(f"Can't balance reaction by {method} method")
+            return self._finalize_coefficients(coefficients)
         except BalancingError:
             raise
-        except (ValueError, IndexError, ZeroDivisionError) as exc:
+        except (
+            ValueError,
+            IndexError,
+            ZeroDivisionError,
+            np.linalg.LinAlgError,
+        ) as exc:
             raise BalancingError(f"Can't balance reaction by {method} method") from exc
 
     def inv(self) -> list[float | int] | list[int]:
@@ -226,26 +283,87 @@ class Balancer(BalancingAlgorithms):
 
     def auto(self) -> tuple[list[float | int] | list[int], str]:
         """
-        A high-level function call to automatically compute coefficients
-        by sequentially calling inv, gpinv, ppinv methods.
+        A high-level function call that chooses an algorithm from the rank and
+        nullity of the reaction matrix.
+
+        - nullity 0: no balanced equation exists, so an error is raised;
+        - nullity 1: the unique (up to scale) solution is computed with the
+          inverse algorithm ("inverse");
+        - nullity > 1: the general and partial pseudoinverse algorithms are
+          both tried, and the valid result with the lowest sum of raw
+          coefficients is returned. The sums are compared before
+          intification; the chosen coefficients then go through the usual
+          rounding, validation and intification.
 
         Returns:
-            A list of coefficients
+            A list of coefficients and the algorithm name
 
         Raise:
             [BalancingError][chemsynthcalc.chem_errors.BalancingError] if can't balance reaction by any method.
         """
-        errors: list[BalancingError] = []
-        for method, label in (
-            ("inv", "inverse"),
-            ("gpinv", "general pseudoinverse"),
-            ("ppinv", "partial pseudoinverse"),
-        ):
-            try:
-                return (self._calculate_by_method(method), label)
-            except BalancingError as exc:
-                errors.append(exc)
+        try:
+            rank, nullity = self._reaction_rank_and_nullity()
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            raise BalancingError(
+                "Can't balance this reaction by any method"
+            ) from exc
 
-        raise BalancingError(
-            "Can't balance this reaction by any method"
-        ) from errors[-1]
+        if nullity == 0:
+            raise BalancingError("The reaction cannot be balanced (nullity 0)")
+
+        if nullity == 1:
+            try:
+                coefficients = self._inv_algorithm(rank, nullity)
+                return (self._finalize_coefficients(coefficients), "inverse")
+            except (
+                BalancingError,
+                ValueError,
+                IndexError,
+                ZeroDivisionError,
+                np.linalg.LinAlgError,
+            ) as exc:
+                raise BalancingError(
+                    "Can't balance this reaction by any method"
+                ) from exc
+
+        try:
+            reactant_rank = self._reactant_rank()
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            raise BalancingError(
+                "Can't balance this reaction by any method"
+            ) from exc
+
+        candidates: list[tuple[float, str, list[float | int] | list[int]]] = []
+        methods = (
+            (
+                "general pseudoinverse",
+                lambda: self._gpinv_algorithm(rank, nullity),
+            ),
+            (
+                "partial pseudoinverse",
+                lambda: self._ppinv_algorithm(rank, nullity, reactant_rank),
+            ),
+        )
+
+        for label, algorithm in methods:
+            try:
+                raw = algorithm()
+                coefficients = self._finalize_coefficients(raw)
+            except (
+                BalancingError,
+                ValueError,
+                IndexError,
+                ZeroDivisionError,
+                np.linalg.LinAlgError,
+            ):
+                continue
+
+            candidates.append(
+                (float(np.sum(np.abs(raw))), label, coefficients)
+            )
+
+        if not candidates:
+            raise BalancingError("Can't balance this reaction by any method")
+
+        _, label, coefficients = min(candidates, key=lambda item: item[0])
+        return coefficients, label
