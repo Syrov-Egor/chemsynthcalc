@@ -1,29 +1,42 @@
-import timeit
+"""Benchmark ChemicalReaction calculations on the text-mined dataset.
+
+Each iteration creates a fresh ChemicalReaction and calculates its output, cycling through the dataset.
+Results are written to ``reaction_out.txt`` after timing, so the file contains
+only calculation output and no benchmark timings.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+try:
+    from .benchmark_utils import run_benchmark, setup
+except ImportError:
+    from benchmark_utils import run_benchmark, setup
 
 from chemsynthcalc import ChemicalReaction
 
-
-def setup(in_fname: str) -> list[str]:
-    with open(in_fname, encoding="utf-8") as reactions:
-        data: list[str] = [line.rstrip() for line in reactions]
-    return data
+OUTPUT_PATH = Path(__file__).with_name("reaction_out.txt")
 
 
-def bench(input_list: list[str]):
-    with open("bench/reaction_out.txt", "w", encoding="utf-8") as f:
-        for reaction in input_list:
+def bench(reaction: str) -> None:
+    _ = ChemicalReaction(reaction).output_results
+
+
+def write_outputs(reactions: list[str]) -> None:
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        for reaction in reactions:
             obj = ChemicalReaction(reaction)
             result = str(obj.output_results)
             f.write(reaction + "\n")
             f.write(result + "\n")
 
 
-input_list = setup("bench/text_mined_reactions.txt")
+def main() -> None:
+    data = setup()
+    run_benchmark("benchmark_chemical_reaction_output", bench, data.reactions)
+    write_outputs(data.reactions)
 
-CYCLES = 1
-time_per_cycle = timeit.timeit(lambda: bench(input_list), number=CYCLES) / CYCLES
-time_per_reaction = time_per_cycle / len(input_list)
 
-print(f"number of reactions: {len(input_list)}")
-print(f"time per cycle: {time_per_cycle} s")
-print(f"time per reaction: {time_per_reaction * 1000} ms")
+if __name__ == "__main__":
+    main()

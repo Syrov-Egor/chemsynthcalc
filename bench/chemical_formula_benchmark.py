@@ -1,36 +1,43 @@
-import timeit
+"""Benchmark ChemicalFormula calculations on the text-mined dataset.
+
+Each iteration creates a fresh ChemicalFormula and calculates its output,
+cycling through the dataset.
+Results are written to ``formula_out.txt`` after timing, so the file contains
+only calculation output and no benchmark timings.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+try:
+    from .benchmark_utils import run_benchmark, setup
+except ImportError:
+    from benchmark_utils import run_benchmark, setup
 
 from chemsynthcalc import ChemicalFormula
-from chemsynthcalc.reaction_decomposer import ReactionDecomposer
+
+OUTPUT_PATH = Path(__file__).with_name("formula_out.txt")
 
 
-def setup(in_fname: str) -> list[str]:
-    with open(in_fname, encoding="utf-8") as reactions:
-        data: list[str] = [line.rstrip() for line in reactions]
-
-    all_fomulas: list[str] = []
-    for reaction in data:
-        decomposed = ReactionDecomposer(reaction).compounds
-        all_fomulas.extend(decomposed)
-
-    return list(set(all_fomulas))
+def bench(formula: str) -> None:
+    _ = ChemicalFormula(formula).output_results
 
 
-def bench(input_list: list[str]):
-    with open("bench/formula_out.txt", "w", encoding="utf-8") as f:
-        for formula in input_list:
+def write_outputs(formulas: list[str]) -> None:
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        for formula in formulas:
             obj = ChemicalFormula(formula)
             result = str(obj.output_results)
             f.write(formula + "\n")
             f.write(result + "\n")
 
 
-input_list = setup("bench/text_mined_reactions.txt")
+def main() -> None:
+    data = setup()
+    run_benchmark("benchmark_chemical_formula_output", bench, data.formulas)
+    write_outputs(data.formulas)
 
-CYCLES = 1
-time_per_cycle = timeit.timeit(lambda: bench(input_list), number=CYCLES) / CYCLES
-time_per_formula = time_per_cycle / len(input_list)
 
-print(f"number of formulas: {len(input_list)}")
-print(f"time per cycle: {time_per_cycle} s")
-print(f"time per formula: {time_per_formula * 1000} ms")
+if __name__ == "__main__":
+    main()
