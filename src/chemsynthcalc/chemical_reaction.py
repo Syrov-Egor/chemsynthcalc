@@ -294,7 +294,11 @@ class ChemicalReaction:
             coef / target_compound for coef in self.coefficients
         ]
         return [
-            int(i) if i.is_integer() else round(i, self.precision)
+            (
+                int(i)
+                if isinstance(i, float) and i.is_integer()
+                else round(i, self.precision)
+            )
             for i in normalized_coefficients
         ]
 
