@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -625,7 +625,7 @@
 <p>To create a formula object from a string:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalFormula</span>
 
-<span class="n">formula_string</span> <span class="o">=</span> <span class="s2">&quot;(NH4)2SO4&quot;</span>
+<span class="n">formula_string</span> <span class="o">=</span> <span class="s2">"(NH4)2SO4"</span>
 <span class="n">formula</span> <span class="o">=</span> <span class="n">ChemicalFormula</span><span class="p">(</span><span class="n">formula_string</span><span class="p">)</span>
 </code></pre></div>
 <div class="admonition warning">
@@ -642,7 +642,7 @@ a-z A-Z 0-9 . () {} [] * · • whitespace</p>
 <p>There is an optional rounding_order (int) parameter for rounding precision:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalFormula</span>
 
-<span class="n">formula_string</span> <span class="o">=</span> <span class="s2">&quot;(NH4)2SO4&quot;</span>
+<span class="n">formula_string</span> <span class="o">=</span> <span class="s2">"(NH4)2SO4"</span>
 <span class="n">formula</span> <span class="o">=</span> <span class="n">ChemicalFormula</span><span class="p">(</span>
     <span class="n">formula</span> <span class="o">=</span> <span class="n">formula_string</span><span class="p">,</span>
     <span class="n">rounding_order</span> <span class="o">=</span> <span class="mi">8</span>
@@ -699,24 +699,24 @@ a-z A-Z 0-9 . () {} [] * · • whitespace</p>
 non-oxygen elements in the formula (tipycally metals). The default oxide formulas are listed in <a class="autorefs autorefs-internal" href="../API/#chemsynthcalc.periodic_table.PeriodicTable">PeriodicTable</a>. One can feed their custom oxide formulas while instantiating an object:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalFormula</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">ChemicalFormula</span><span class="p">(</span><span class="s2">&quot;(NH4)2SO4&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">oxide_percent</span>
-<span class="p">{</span><span class="s1">&#39;NO2&#39;</span><span class="p">:</span> <span class="mf">37.68939937</span><span class="p">,</span> <span class="s1">&#39;H2O&#39;</span><span class="p">:</span> <span class="mf">29.51742331</span><span class="p">,</span> <span class="s1">&#39;SO3&#39;</span><span class="p">:</span> <span class="mf">32.79317732</span><span class="p">}</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ChemicalFormula</span><span class="p">(</span><span class="s2">"(NH4)2SO4"</span><span class="p">)</span><span class="o">.</span><span class="n">oxide_percent</span>
+<span class="p">{</span><span class="s1">'NO2'</span><span class="p">:</span> <span class="mf">37.68939937</span><span class="p">,</span> <span class="s1">'H2O'</span><span class="p">:</span> <span class="mf">29.51742331</span><span class="p">,</span> <span class="s1">'SO3'</span><span class="p">:</span> <span class="mf">32.79317732</span><span class="p">}</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">ChemicalFormula</span><span class="p">(</span><span class="s2">&quot;(NH4)2SO4&quot;</span><span class="p">,</span> <span class="s2">&quot;S2O3&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">oxide_percent</span>
-<span class="p">{</span><span class="s1">&#39;NO2&#39;</span><span class="p">:</span> <span class="mf">41.79831326</span><span class="p">,</span> <span class="s1">&#39;H2O&#39;</span><span class="p">:</span> <span class="mf">32.73542499</span><span class="p">,</span> <span class="s1">&#39;S2O3&#39;</span><span class="p">:</span> <span class="mf">25.46626175</span><span class="p">}</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ChemicalFormula</span><span class="p">(</span><span class="s2">"(NH4)2SO4"</span><span class="p">,</span> <span class="s2">"S2O3"</span><span class="p">)</span><span class="o">.</span><span class="n">oxide_percent</span>
+<span class="p">{</span><span class="s1">'NO2'</span><span class="p">:</span> <span class="mf">41.79831326</span><span class="p">,</span> <span class="s1">'H2O'</span><span class="p">:</span> <span class="mf">32.73542499</span><span class="p">,</span> <span class="s1">'S2O3'</span><span class="p">:</span> <span class="mf">25.46626175</span><span class="p">}</span>
 </code></pre></div>
 <h2 id="output">Output</h2>
 <p>A typical ChemicalFormula results output will look like this:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalFormula</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">ChemicalFormula</span><span class="p">(</span><span class="s2">&quot;(NH4)2SO4&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">print_results</span><span class="p">()</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ChemicalFormula</span><span class="p">(</span><span class="s2">"(NH4)2SO4"</span><span class="p">)</span><span class="o">.</span><span class="n">print_results</span><span class="p">()</span>
 
 <span class="n">formula</span><span class="p">:</span> <span class="p">(</span><span class="n">NH4</span><span class="p">)</span><span class="mi">2</span><span class="n">SO4</span>
-<span class="n">parsed</span> <span class="n">formula</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;N&#39;</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s1">&#39;O&#39;</span><span class="p">:</span> <span class="mf">4.0</span><span class="p">}</span>
+<span class="n">parsed</span> <span class="n">formula</span><span class="p">:</span> <span class="p">{</span><span class="s1">'N'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s1">'H'</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">,</span> <span class="s1">'S'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s1">'O'</span><span class="p">:</span> <span class="mf">4.0</span><span class="p">}</span>
 <span class="n">molar</span> <span class="n">mass</span><span class="p">:</span> <span class="mf">132.134</span>
-<span class="n">mass</span> <span class="n">percent</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;N&#39;</span><span class="p">:</span> <span class="mf">21.2012</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">:</span> <span class="mf">6.1029</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">:</span> <span class="mf">24.2632</span><span class="p">,</span> <span class="s1">&#39;O&#39;</span><span class="p">:</span> <span class="mf">48.4327</span><span class="p">}</span>
-<span class="n">atomic</span> <span class="n">percent</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;N&#39;</span><span class="p">:</span> <span class="mf">13.3333</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">:</span> <span class="mf">53.3333</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">:</span> <span class="mf">6.6667</span><span class="p">,</span> <span class="s1">&#39;O&#39;</span><span class="p">:</span> <span class="mf">26.6667</span><span class="p">}</span>
-<span class="n">oxide</span> <span class="n">percent</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;NO2&#39;</span><span class="p">:</span> <span class="mf">37.6894</span><span class="p">,</span> <span class="s1">&#39;H2O&#39;</span><span class="p">:</span> <span class="mf">29.5174</span><span class="p">,</span> <span class="s1">&#39;SO3&#39;</span><span class="p">:</span> <span class="mf">32.7932</span><span class="p">}</span>
+<span class="n">mass</span> <span class="n">percent</span><span class="p">:</span> <span class="p">{</span><span class="s1">'N'</span><span class="p">:</span> <span class="mf">21.2012</span><span class="p">,</span> <span class="s1">'H'</span><span class="p">:</span> <span class="mf">6.1029</span><span class="p">,</span> <span class="s1">'S'</span><span class="p">:</span> <span class="mf">24.2632</span><span class="p">,</span> <span class="s1">'O'</span><span class="p">:</span> <span class="mf">48.4327</span><span class="p">}</span>
+<span class="n">atomic</span> <span class="n">percent</span><span class="p">:</span> <span class="p">{</span><span class="s1">'N'</span><span class="p">:</span> <span class="mf">13.3333</span><span class="p">,</span> <span class="s1">'H'</span><span class="p">:</span> <span class="mf">53.3333</span><span class="p">,</span> <span class="s1">'S'</span><span class="p">:</span> <span class="mf">6.6667</span><span class="p">,</span> <span class="s1">'O'</span><span class="p">:</span> <span class="mf">26.6667</span><span class="p">}</span>
+<span class="n">oxide</span> <span class="n">percent</span><span class="p">:</span> <span class="p">{</span><span class="s1">'NO2'</span><span class="p">:</span> <span class="mf">37.6894</span><span class="p">,</span> <span class="s1">'H2O'</span><span class="p">:</span> <span class="mf">29.5174</span><span class="p">,</span> <span class="s1">'SO3'</span><span class="p">:</span> <span class="mf">32.7932</span><span class="p">}</span>
 </code></pre></div>
 <p>One can output ChemicalFormula results using one of the 4 methods:</p>
 <ul>
@@ -774,10 +774,10 @@ non-oxygen elements in the formula (tipycally metals). The default oxide formula
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

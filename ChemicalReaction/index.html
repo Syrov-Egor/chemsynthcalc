@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -891,7 +891,7 @@
 <p>To create a reaction object from a string:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2&quot;</span>
+<span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2"</span>
 <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">)</span>
 </code></pre></div>
 <div class="admonition warning">
@@ -916,13 +916,13 @@ a-z A-Z 0-9 . () [] {} * · • = &lt; - &gt; → ⇄ + whitespace</p>
 <p>Force mode can be used when user enters coefficients in the reaction string and want masses to be calculated whether the reaction is balanced or not. For example, consider the following reaction for iodine synthesis:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;KIO3+KI+H2SO4=I2+K2SO4+H2O&quot;</span>
+<span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"KIO3+KI+H2SO4=I2+K2SO4+H2O"</span>
 </code></pre></div>
 <p>If we know beforehand that coefficient list will be [1,5,3,3,3,3], we can input:</p>
 <p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;KIO3+5KI+3H2SO4=3I2+3K2SO4+3H2O&quot;</span>
-<span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;force&quot;</span><span class="p">)</span>
+<span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"KIO3+5KI+3H2SO4=3I2+3K2SO4+3H2O"</span>
+<span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"force"</span><span class="p">)</span>
 </code></pre></div>
 We can make sure that the reaction is balanced:</p>
 <p><div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">is_balanced</span>
@@ -935,8 +935,8 @@ And calculate the respective masses from this reaction:</p>
 <p>But what if we decided to add a 3-fold excess of KIO3? In the force mode, we <strong>can</strong> do that and still get output masses, even though the reaction is not balanced:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;3KIO3+5KI+3H2SO4=3I2+3K2SO4+3H2O&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;force&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"3KIO3+5KI+3H2SO4=3I2+3K2SO4+3H2O"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"force"</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">is_balanced</span>
 <span class="kc">False</span>
@@ -949,8 +949,8 @@ And calculate the respective masses from this reaction:</p>
 <p>Check mode is almost the same as force mode, but with mandatory reaction balance checks. Therefore, an unbalanced reaction cannot be calculated:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;3KIO3+5KI+3H2SO4=3I2+3K2SO4+3H2O&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;check&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"3KIO3+5KI+3H2SO4=3I2+3K2SO4+3H2O"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"check"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">is_balanced</span>
 
 <span class="n">chemsynthcalc</span><span class="o">.</span><span class="n">chem_errors</span><span class="o">.</span><span class="n">ReactionNotBalanced</span><span class="p">:</span> <span class="n">This</span> <span class="n">reaction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">balanced</span><span class="err">!</span>
@@ -958,8 +958,8 @@ And calculate the respective masses from this reaction:</p>
 <p>Whereas if we input the right list of coefficients:
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;3KIO3+5KI+3H2SO4=3I2+3K2SO4+3H2O&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;check&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"3KIO3+5KI+3H2SO4=3I2+3K2SO4+3H2O"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"check"</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">is_balanced</span>
 <span class="kc">True</span>
@@ -971,8 +971,8 @@ And calculate the respective masses from this reaction:</p>
 <p>The last mode is designed for the automatic reaction balancing by means of <a class="autorefs autorefs-internal" href="../API/#chemsynthcalc.balancer.Balancer">Balancer</a> class. It is the <strong>default mode</strong>. For most reactions, the auto balancing option is enough:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;KIO3+KI+H2SO4=I2+K2SO4+H2O&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;balance&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"KIO3+KI+H2SO4=I2+K2SO4+H2O"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"balance"</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">coefficients</span>
 <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
@@ -990,11 +990,11 @@ And calculate the respective masses from this reaction:</p>
 <h2 id="coefficients-property-calculation">Coefficients property calculation</h2>
 <p>The <a class="autorefs autorefs-internal" href="../API/#chemsynthcalc.balancer.Balancer">Balancer</a> class is designed to give high-level interface to every coefficient calculation algorithm implemented in chemsynthcalc. These can be chosen by the specific method name, and they are:</p>
 <h3 id="inv-or-matrix-inverse-thorne-algorithm">inv or matrix inverse Thorne algorithm</h3>
-<p>See <a class="autorefs autorefs-internal" title="_inv_algorithm()" href="../API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._inv_algorithm">inv_algorithm</a> for details.</p>
+<p>See <a class="autorefs autorefs-internal" title="_inv_algorithm(rank=None, nullity=None)" href="../API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._inv_algorithm">inv_algorithm</a> for details.</p>
 <h3 id="gpinv-or-general-pseudoinverse-risteski-algorithm">gpinv or general pseudoinverse Risteski algorithm</h3>
-<p>See <a class="autorefs autorefs-internal" title="_gpinv_algorithm()" href="../API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._gpinv_algorithm">gpinv_algorithm</a> for details.</p>
+<p>See <a class="autorefs autorefs-internal" title="_gpinv_algorithm(rank=None, nullity=None)" href="../API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._gpinv_algorithm">gpinv_algorithm</a> for details.</p>
 <h3 id="ppinv-or-partial-pseudoinverse-risteski-algorithm">ppinv or partial pseudoinverse Risteski algorithm</h3>
-<p>See <a class="autorefs autorefs-internal" title="_ppinv_algorithm()" href="../API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._ppinv_algorithm">ppinv_algorithm</a> for details.</p>
+<p>See <a class="autorefs autorefs-internal" title="_ppinv_algorithm(rank=None, nullity=None, reactant_rank=None)" href="../API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._ppinv_algorithm">ppinv_algorithm</a> for details.</p>
 <h3 id="comb-or-combinatorial-algorithm">comb or combinatorial algorithm</h3>
 <p>See <a class="autorefs autorefs-internal" title="_comb_algorithm(max_number_of_iterations=100000000.0)" href="../API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._comb_algorithm">comb_algorithm</a> for details.</p>
 <div class="admonition note">
@@ -1004,11 +1004,11 @@ And calculate the respective masses from this reaction:</p>
 <p>Some examples of the same reaction balanced by these four different methods:</p>
 <p><div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;balance&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"balance"</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">coefficients</span> <span class="o">=</span> <span class="n">reaction</span><span class="o">.</span><span class="n">balancer</span><span class="o">.</span><span class="n">inv</span><span class="p">()</span>
-<span class="s2">&quot;chemsynthcalc.chem_errors.BalancingError: Can&#39;t balance reaction by inv method&quot;</span>
+<span class="s2">"chemsynthcalc.chem_errors.BalancingError: Can't balance reaction by inv method"</span>
 </code></pre></div>
 The inverse algorithm can't handle this! Let's try others, like general pseudoinverse:
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">coefficients</span> <span class="o">=</span> <span class="n">reaction</span><span class="o">.</span><span class="n">balancer</span><span class="o">.</span><span class="n">gpinv</span><span class="p">()</span>
@@ -1025,8 +1025,8 @@ and comb:
 <p>As we can see, we have got <em>four</em> different results (including 3 right ones) using <em>four</em> different algorithms. This is why the :meth:.ChemicalReaction.balancer.x() methods were implemented in the first place. We can, of course, get gpinv or ppinv data without intification:
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;balance&quot;</span><span class="p">,</span> <span class="n">intify</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"balance"</span><span class="p">,</span> <span class="n">intify</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">coefficients</span> <span class="o">=</span> <span class="n">reaction</span><span class="o">.</span><span class="n">balancer</span><span class="o">.</span><span class="n">gpinv</span><span class="p">()</span>
 <span class="p">[</span><span class="mf">1.4169688179840456</span><span class="p">,</span> <span class="mf">1.3444525018129083</span><span class="p">,</span> <span class="mf">0.37563451776649776</span><span class="p">,</span> <span class="mf">0.7926033357505439</span><span class="p">,</span> <span class="mf">0.7947788252356772</span><span class="p">,</span> <span class="mf">0.03988397389412329</span><span class="p">,</span> <span class="mf">0.6533720087019586</span><span class="p">,</span> <span class="mf">0.6511965192168249</span><span class="p">]</span>
@@ -1039,13 +1039,13 @@ and comb:
 <p>Unlike other properties of ChemicalFormula and ChemicalReaction, which are programmed as read-only cached properties without setters, the <a class="autorefs autorefs-internal" title="coefficients
 
   
-      cached
       property
+      writable
   " href="../API/#chemsynthcalc.chemical_reaction.ChemicalReaction.coefficients">coefficients</a> property can be set directly with appropriate list of coefficients:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;KIO3+KI+H2SO4=I2+K2SO4+H2O&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;check&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"KIO3+KI+H2SO4=I2+K2SO4+H2O"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"check"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">coefficients</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">coefficients</span>
@@ -1067,8 +1067,8 @@ and comb:
   " href="../API/#chemsynthcalc.chemical_reaction.ChemicalReaction.masses">masses</a>, therefore does not allow methods to calculate values with bad coefficients, for example:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;KIO3+KI+H2SO4=I2+K2SO4+H2O&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;check&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"KIO3+KI+H2SO4=I2+K2SO4+H2O"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"check"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">coefficients</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">coefficients</span>
@@ -1090,20 +1090,20 @@ and comb:
 <p>The "target" parameter is the target chemical synthesis substance (i.e., whose mass is known in advance). The target choice is implemented as an integer pointer to formula index in products (right side of equation). There are, of course, other ways to do this (like explicitly input target as formula string), but integer index target was chose as method less prone to errors. Most of the time the target of the synthesis is the first product anyway (which is equal to 0 by default). We can set a target with object instantiation (the target is 1 which is FeO):</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;balance&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"balance"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">masses</span>
 <span class="p">[</span><span class="mf">3.97359366</span><span class="p">,</span> <span class="mf">0.28358172</span><span class="p">,</span> <span class="mf">1.52731369</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.77944268</span><span class="p">,</span> <span class="mf">0.12575572</span><span class="p">,</span> <span class="mf">0.32138621</span><span class="p">,</span> <span class="mf">0.5032771</span><span class="p">]</span>
 </code></pre></div>
 <p>If we change the target, masses will obviously change too:</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;balance&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"balance"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">masses</span>
 <span class="p">[</span><span class="mf">5.09799345</span><span class="p">,</span> <span class="mf">0.36382626</span><span class="p">,</span> <span class="mf">1.95949455</span><span class="p">,</span> <span class="mf">1.28296797</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.16134056</span><span class="p">,</span> <span class="mf">0.41232821</span><span class="p">,</span> <span class="mf">0.64568841</span><span class="p">]</span>
 </code></pre></div>
 <p>The target can also be negative (limiting compoud - C in that case):</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;balance&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"balance"</span><span class="p">,</span> <span class="n">target</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">masses</span>
 <span class="p">[</span><span class="mf">14.01216438</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">5.38579736</span><span class="p">,</span> <span class="mf">3.52632041</span><span class="p">,</span> <span class="mf">2.74856462</span><span class="p">,</span> <span class="mf">0.443455</span><span class="p">,</span> <span class="mf">1.13331074</span><span class="p">,</span> <span class="mf">1.77471629</span><span class="p">]</span>
@@ -1112,8 +1112,8 @@ and comb:
 <p>The mass of target compound, the only mass that we know in advance before synthesis (in grams). We can change the target mass during the ChemicalReaction object instantiation (1 gram is the default):</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2&quot;</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;balance&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">target_mass</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2"</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"balance"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">target_mass</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">masses</span>
 <span class="p">[</span><span class="mf">7.94718732</span><span class="p">,</span> <span class="mf">0.56716344</span><span class="p">,</span> <span class="mf">3.05462737</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.55888536</span><span class="p">,</span> <span class="mf">0.25151145</span><span class="p">,</span> <span class="mf">0.64277241</span><span class="p">,</span> <span class="mf">1.0065542</span><span class="p">]</span>
@@ -1124,7 +1124,6 @@ and comb:
 <li><a class="autorefs autorefs-internal" title="reaction
 
   
-      cached
       property
   " href="../API/#chemsynthcalc.chemical_reaction.ChemicalReaction.reaction">reaction</a></li>
 <li><a class="autorefs autorefs-internal" title="decomposed_reaction
@@ -1172,8 +1171,8 @@ and comb:
 <li><a class="autorefs autorefs-internal" title="coefficients
 
   
-      cached
       property
+      writable
   " href="../API/#chemsynthcalc.chemical_reaction.ChemicalReaction.coefficients">coefficients</a></li>
 <li><a class="autorefs autorefs-internal" title="normalized_coefficients
 
@@ -1215,7 +1214,7 @@ and comb:
 <p>A typical ChemicalReaction results output will look like this:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">chemsynthcalc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChemicalReaction</span>
 
-<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">&quot;KIO3+KI+H2SO4=I2+K2SO4+H2O&quot;</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">reaction_string</span> <span class="o">=</span> <span class="s2">"KIO3+KI+H2SO4=I2+K2SO4+H2O"</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span> <span class="o">=</span> <span class="n">ChemicalReaction</span><span class="p">(</span><span class="n">reaction_string</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">reaction</span><span class="o">.</span><span class="n">print_results</span><span class="p">()</span>
 
@@ -1227,7 +1226,7 @@ and comb:
  <span class="p">[</span><span class="mf">0.</span> <span class="mf">0.</span> <span class="mf">2.</span> <span class="mf">0.</span> <span class="mf">0.</span> <span class="mf">2.</span><span class="p">]</span>
  <span class="p">[</span><span class="mf">0.</span> <span class="mf">0.</span> <span class="mf">1.</span> <span class="mf">0.</span> <span class="mf">1.</span> <span class="mf">0.</span><span class="p">]]</span>
 <span class="n">mode</span><span class="p">:</span> <span class="n">balance</span>
-<span class="n">formulas</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;KIO3&#39;</span><span class="p">,</span> <span class="s1">&#39;KI&#39;</span><span class="p">,</span> <span class="s1">&#39;H2SO4&#39;</span><span class="p">,</span> <span class="s1">&#39;I2&#39;</span><span class="p">,</span> <span class="s1">&#39;K2SO4&#39;</span><span class="p">,</span> <span class="s1">&#39;H2O&#39;</span><span class="p">]</span>
+<span class="n">formulas</span><span class="p">:</span> <span class="p">[</span><span class="s1">'KIO3'</span><span class="p">,</span> <span class="s1">'KI'</span><span class="p">,</span> <span class="s1">'H2SO4'</span><span class="p">,</span> <span class="s1">'I2'</span><span class="p">,</span> <span class="s1">'K2SO4'</span><span class="p">,</span> <span class="s1">'H2O'</span><span class="p">]</span>
 <span class="n">coefficients</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
 <span class="n">normalized</span> <span class="n">coefficients</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.33333333</span><span class="p">,</span> <span class="mf">1.66666667</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 <span class="n">algorithm</span><span class="p">:</span> <span class="n">inverse</span>
@@ -1300,10 +1299,10 @@ and comb:
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
