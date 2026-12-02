@@ -252,8 +252,7 @@ class BalancingAlgorithms:
             max_number_of_iterations ** (1 / number_of_compounds)
         )
 
-        if number_of_iterations > byte:
-            number_of_iterations = byte
+        number_of_iterations = min(number_of_iterations, byte)
 
         trans_reaction_matrix = (self.reaction_matrix).T
         lenght = self.reactant_matrix.shape[1]
