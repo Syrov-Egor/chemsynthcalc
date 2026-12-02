@@ -27,17 +27,17 @@ def test_str() -> None:
 
 
 def test_calculated_target() -> None:
-    assert ChemicalReaction(reaction, target=-1)._calculated_target == 1  # type: ignore
+    assert ChemicalReaction(reaction, target=-1)._calculated_target == 1
 
 
 def test_wrong_target_high() -> None:
     with pytest.raises(IndexError):
-        ChemicalReaction(reaction, target=4)._calculated_target  # type: ignore
+        _ = ChemicalReaction(reaction, target=4)._calculated_target
 
 
 def test_wrong_target_low() -> None:
     with pytest.raises(IndexError):
-        ChemicalReaction(reaction, target=-3)._calculated_target  # type: ignore
+        _ = ChemicalReaction(reaction, target=-3)._calculated_target
 
 
 def test_molar_masses() -> None:
@@ -67,7 +67,7 @@ def test_normalized_coefficients() -> None:
 
 
 def test_is_balanced() -> None:
-    ChemicalReaction(reaction).normalized_coefficients
+    _ = ChemicalReaction(reaction).normalized_coefficients
     assert ChemicalReaction(reaction).is_balanced == True
 
 
@@ -91,3 +91,27 @@ def test_masses() -> None:
         0.68654792,
         0.07097859,
     ]
+
+
+def test_coefficients_setter_invalidates_dependent_caches() -> None:
+    chemical_reaction = ChemicalReaction(reaction)
+
+    assert chemical_reaction.normalized_coefficients == [2, 1.25, 1, 0.25, 1, 1]
+    assert chemical_reaction.final_reaction == "8KI+5H2SO4=4I2+H2S+4K2SO4+4H2O"
+    assert (
+        chemical_reaction.final_reaction_normalized
+        == "2KI+1.25H2SO4=I2+0.25H2S+K2SO4+H2O"
+    )
+    initial_masses = chemical_reaction.masses
+    initial_output = chemical_reaction.output_results
+
+    chemical_reaction.coefficients = [1, 1, 1, 1, 1, 1]
+
+    assert chemical_reaction.coefficients == [1, 1, 1, 1, 1, 1]
+    assert chemical_reaction.normalized_coefficients == [1, 1, 1, 1, 1, 1]
+    assert chemical_reaction.final_reaction == "KI+H2SO4=I2+H2S+K2SO4+H2O"
+    assert chemical_reaction.final_reaction_normalized == "KI+H2SO4=I2+H2S+K2SO4+H2O"
+    assert chemical_reaction.masses != initial_masses
+    assert chemical_reaction.output_results is not initial_output
+    assert chemical_reaction.output_results["coefficients"] == [1, 1, 1, 1, 1, 1]
+    assert chemical_reaction.output_results["algorithm"] == "user"

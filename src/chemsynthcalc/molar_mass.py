@@ -131,7 +131,7 @@ class MolarMassCalculation:
         oxides: list[Oxide] = []
         for i, atom in enumerate(self.parsed_formula.keys()):
             if atom != "O":
-                if atom in custom_oxides.keys():
+                if atom in custom_oxides:
                     label = custom_oxides[atom]
                 else:
                     label = self.p_table[atom].default_oxide

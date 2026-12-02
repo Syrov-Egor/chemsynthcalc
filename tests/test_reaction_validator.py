@@ -1,7 +1,7 @@
 import pytest
 
-from chemsynthcalc.reaction_validator import ReactionValidator
 from chemsynthcalc.chem_errors import EmptyReaction, InvalidCharacter, NoSeparator
+from chemsynthcalc.reaction_validator import ReactionValidator
 
 
 def test_empty_reaction():

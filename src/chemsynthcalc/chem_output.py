@@ -1,6 +1,6 @@
+import json
 import sys
 import time
-import json
 
 import numpy as np
 
@@ -59,7 +59,7 @@ class ChemicalOutput:
             if isinstance(value, float):
                 rounded_value = round(value, self.print_precision)
             elif isinstance(value, dict):
-                rounded_value = round_dict_content(value, self.print_precision)  # type: ignore
+                rounded_value = round_dict_content(value, self.print_precision)
             elif name == "masses":
                 rounded_value = [round(v, self.print_precision) for v in value]  # type: ignore
             elif name == "reaction matrix":
@@ -67,7 +67,7 @@ class ChemicalOutput:
             else:
                 rounded_value = value
 
-            rounded_dict.update({name: rounded_value})  # type: ignore
+            rounded_dict.update({name: rounded_value})
 
         return rounded_dict
 
@@ -80,13 +80,9 @@ class ChemicalOutput:
             String of a filename
         """
         if self.obj == "ChemicalFormula":
-            filename: str = (
-                f"CSC_{self.obj}_{self.output.get('formula')}_{time.time_ns()}.{file_type}"
-            )
+            filename: str = f"CSC_{self.obj}_{self.output.get('formula')}_{time.time_ns()}.{file_type}"
         else:
-            filename: str = (
-                f"CSC_{self.obj}_{self.output.get('target')}_{time.time_ns()}.{file_type}"
-            )
+            filename: str = f"CSC_{self.obj}_{self.output.get('target')}_{time.time_ns()}.{file_type}"
 
         return filename
 
@@ -96,12 +92,11 @@ class ChemicalOutput:
         """
         for i, formula in enumerate(self.output["formulas"]):  # type: ignore
             print(
-                "%s: M = %s g/mol, m = %s g"
-                % (
+                "{}: M = {} g/mol, m = {} g".format(
                     formula,
-                    "%.{0}f".format(self.print_precision)
+                    f"%.{self.print_precision}f"
                     % round(self.output["molar masses"][i], self.print_precision),  # type: ignore
-                    "%.{0}f".format(self.print_precision)
+                    f"%.{self.print_precision}f"
                     % round(self.output["masses"][i], self.print_precision),  # type: ignore
                 )
             )

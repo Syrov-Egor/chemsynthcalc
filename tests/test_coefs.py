@@ -1,13 +1,13 @@
 import pytest
 
+from chemsynthcalc.chem_errors import (
+    BadCoeffiecients,
+    NoSuchMode,
+    ReactantProductDifference,
+    ReactionNotBalanced,
+)
 from chemsynthcalc.chemical_reaction import ChemicalReaction
 from chemsynthcalc.coefs import Coefficients
-from chemsynthcalc.chem_errors import (
-    ReactionNotBalanced,
-    NoSuchMode,
-    BadCoeffiecients,
-    ReactantProductDifference,
-)
 
 
 def test_force_mode():
@@ -19,9 +19,7 @@ def test_force_mode():
         reaction_obj.matrix,
         reaction_obj.balancer,
         reaction_obj.decomposed_reaction,
-    )._calculate_coefficients()[  # type: ignore
-        0
-    ] == [
+    )._calculate_coefficients()[0] == [
         1,
         1,
         1,
@@ -42,7 +40,7 @@ def test_check_mode_wrong():
             reaction_obj.matrix,
             reaction_obj.balancer,
             reaction_obj.decomposed_reaction,
-        )._calculate_coefficients()  # type: ignore
+        )._calculate_coefficients()
 
 
 def test_check_mode_right():
@@ -54,9 +52,7 @@ def test_check_mode_right():
         reaction_obj.matrix,
         reaction_obj.balancer,
         reaction_obj.decomposed_reaction,
-    )._calculate_coefficients()[  # type: ignore
-        0
-    ] == [
+    )._calculate_coefficients()[0] == [
         1,
         3,
         16,
@@ -77,7 +73,7 @@ def test_wrong_mode():
             reaction_obj.matrix,
             reaction_obj.balancer,
             reaction_obj.decomposed_reaction,
-        )._calculate_coefficients()  # type: ignore
+        )._calculate_coefficients()
 
 
 def test_bad_coefs_0():
@@ -90,7 +86,7 @@ def test_bad_coefs_0():
             reaction_obj.matrix,
             reaction_obj.balancer,
             reaction_obj.decomposed_reaction,
-        ).coefficients_validation(  # type: ignore
+        ).coefficients_validation(
             [
                 1,
                 3,
@@ -113,7 +109,7 @@ def test_bad_coefs_len():
             reaction_obj.matrix,
             reaction_obj.balancer,
             reaction_obj.decomposed_reaction,
-        ).coefficients_validation(  # type: ignore
+        ).coefficients_validation(
             [
                 1,
                 3,
@@ -129,18 +125,18 @@ def test_element_count_validation_left():
     reaction = "Rb2CO3+La2O3+Nb2O5=RbLaNb2O7"
     reaction_obj = ChemicalReaction(reaction, mode="balance")
     with pytest.raises(ReactantProductDifference):
-        reaction_obj.coefficients
+        _ = reaction_obj.coefficients
 
 
 def test_element_count_validation_right():
     reaction = "Rb2CO3+La2O3+Nb2O5=RbLaNb2O7+CO2+Nd"
     reaction_obj = ChemicalReaction(reaction, mode="balance")
     with pytest.raises(ReactantProductDifference):
-        reaction_obj.coefficients
+        _ = reaction_obj.coefficients
 
 
 def test_element_count_validation_both():
     reaction = "Rb2CO3+La2O3+Nb2O5=RbLaNb2O7+Nd"
     reaction_obj = ChemicalReaction(reaction, mode="balance")
     with pytest.raises(ReactantProductDifference):
-        reaction_obj.coefficients
+        _ = reaction_obj.coefficients

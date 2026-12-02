@@ -2,8 +2,8 @@
 A module with some useful utilities functions.
 """
 
-from math import gcd
 from functools import reduce
+from math import gcd
 
 
 def round_dict_content(
@@ -35,7 +35,10 @@ def to_integer(coefficients: list[float | int]) -> list[float | int]:
     Returns:
         Mixed list of floats and ints
     """
-    return [int(i) if i.is_integer() else i for i in coefficients]
+    return [
+        int(i) if isinstance(i, float) and i.is_integer() else i
+        for i in coefficients
+    ]
 
 
 def find_lcm(int_list: list[int]) -> int:

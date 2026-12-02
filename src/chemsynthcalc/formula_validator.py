@@ -44,7 +44,7 @@ class FormulaValidator(Formula):
         invalid: list[str] = []
         new_string: str = self.formula
         # a trick to get Cl first of C in cases like CCl4
-        atoms_list = sorted(list(set(atoms_list)), key=len, reverse=True)
+        atoms_list = sorted(set(atoms_list), key=len, reverse=True)
         for atom in atoms_list:
             if atom not in ATOMS:
                 invalid.append(atom)

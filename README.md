@@ -20,6 +20,17 @@ or add with [uv](https://docs.astral.sh/uv/):
 uv add chemsynthcalc
 ```
 
+To run tests, run:
+``` Bash
+uv run pytest
+```
+
+To run benchmarks, run:
+``` Bash
+uv run bench/chemical_formula_benchmark.py
+uv run bench/chemical_reaction_benchmark.py
+```
+
 ## Documentation
 [Read the documentation](https://syrov-egor.github.io/chemsynthcalc/)
 

@@ -1,4 +1,4 @@
-from functools import cached_property, lru_cache
+from functools import cached_property
 
 import numpy as np
 import numpy.typing as npt
@@ -81,7 +81,6 @@ class ChemicalReaction:
         return self.reaction
 
     @property
-    @lru_cache(maxsize=1)
     def reaction(self) -> str:
         """
         A string of chemical reaction.
@@ -96,8 +95,7 @@ class ChemicalReaction:
         """
         return self.initial_reaction
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def decomposed_reaction(self) -> ReactionDecomposer:
         """
         Decomposition of chemical reaction string and extraction of
@@ -112,8 +110,7 @@ class ChemicalReaction:
         """
         return ReactionDecomposer(self.reaction)
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def _calculated_target(self) -> int:
         """
         Checks if initial_target is in the reaction's compounds range,
@@ -138,8 +135,7 @@ class ChemicalReaction:
                 f"The target integer {self.initial_target} should be in range {low} : {high}"
             )
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def chemformula_objs(self) -> list[ChemicalFormula]:
         """Decomposition of a list of formulas from the decomposed_reaction.
 
@@ -155,8 +151,7 @@ class ChemicalReaction:
             for formula in self.decomposed_reaction.compounds
         ]
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def parsed_formulas(self) -> list[dict[str, float]]:
         """
         List of formulas parsed by [ChemicalFormulaParser][chemsynthcalc.formula_parser.ChemicalFormulaParser]
@@ -167,8 +162,7 @@ class ChemicalReaction:
         """
         return [compound.parsed_formula for compound in self.chemformula_objs]
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def matrix(self) -> npt.NDArray[np.float64]:
         """Chemical reaction matrix.
 
@@ -191,8 +185,7 @@ class ChemicalReaction:
         """
         return ChemicalReactionMatrix(self.parsed_formulas).matrix
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def balancer(self) -> Balancer:
         """
         A balancer to  automatically balance chemical reaction by different matrix methods.
@@ -216,8 +209,7 @@ class ChemicalReaction:
             intify=self.intify,
         )
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def molar_masses(self) -> list[float]:
         """
         List of molar masses (in g/mol)
@@ -231,11 +223,12 @@ class ChemicalReaction:
         """
         return [compound.molar_mass for compound in self.chemformula_objs]
 
-    @cached_property
+    @property
     def coefficients(self) -> list[float | int] | list[int]:
         """
         Coefficients of the chemical reaction. Can be calculated (balance mode),
         striped off the initial reaction string (force or check modes) or set directly.
+        Assigning new coefficients invalidates cached properties derived from them.
 
         Returns:
             A list of coefficients
@@ -250,17 +243,31 @@ class ChemicalReaction:
             >>> ChemicalReaction("2H2+2O2=H2O", mode="force").coefficients
             [2, 2, 1]
         """
-        coefs, self.algorithm = Coefficients(
-            self.mode,
-            self.parsed_formulas,
-            self.matrix,
-            self.balancer,
-            self.decomposed_reaction,
-        ).get_coefficients()
-        return coefs
+        if not hasattr(self, "_coefficients"):
+            coefficients, self.algorithm = Coefficients(
+                self.mode,
+                self.parsed_formulas,
+                self.matrix,
+                self.balancer,
+                self.decomposed_reaction,
+            ).get_coefficients()
+            self._coefficients = coefficients
+        return self._coefficients
 
-    @property
-    @lru_cache(maxsize=1)
+    @coefficients.setter
+    def coefficients(self, coefficients: list[float | int] | list[int]) -> None:
+        self._coefficients = coefficients
+        self.algorithm = "user"
+        for property_name in (
+            "normalized_coefficients",
+            "final_reaction",
+            "final_reaction_normalized",
+            "masses",
+            "output_results",
+        ):
+            self.__dict__.pop(property_name, None)
+
+    @cached_property
     def normalized_coefficients(self) -> list[float | int] | list[int]:
         """
         List of coefficients normalized on target compound.
@@ -287,7 +294,11 @@ class ChemicalReaction:
             coef / target_compound for coef in self.coefficients
         ]
         return [
-            int(i) if i.is_integer() else round(i, self.precision)
+            (
+                int(i)
+                if isinstance(i, float) and i.is_integer()
+                else round(i, self.precision)
+            )
             for i in normalized_coefficients
         ]
 
@@ -341,8 +352,7 @@ class ChemicalReaction:
         )
         return final_reaction
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def final_reaction(self) -> str:
         """
         Final representation of the reaction with coefficients.
@@ -356,8 +366,7 @@ class ChemicalReaction:
         """
         return self._generate_final_reaction(self.coefficients)
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def final_reaction_normalized(self) -> str:
         """
         Final representation of the reaction with normalized coefficients.
@@ -371,8 +380,7 @@ class ChemicalReaction:
         """
         return self._generate_final_reaction(self.normalized_coefficients)
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def masses(self) -> list[float]:
         """
         List of masses of compounds (in grams).
@@ -397,8 +405,7 @@ class ChemicalReaction:
         ]
         return masses
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def output_results(self) -> dict[str, object]:
         """
         Collection of every output of calculated ChemicalReaction properties.

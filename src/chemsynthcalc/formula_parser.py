@@ -22,7 +22,7 @@ class ChemicalFormulaParser(Formula):
             Dictionary of atoms and they quantities
         """
 
-        result: dict[str, float] = dict()
+        result: dict[str, float] = {}
         for atom, n, _, _ in tuples:
             try:
                 result[atom] += float(n or 1)
