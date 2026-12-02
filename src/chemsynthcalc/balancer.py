@@ -103,21 +103,23 @@ class Balancer(BalancingAlgorithms):
             >>> Balancer.is_reaction_balanced(reaction.reactant_matrix, reaction.product_matrix, [2,2,2])
             False
         """
-        try:
-            reactants = np.multiply(
-                reactant_matrix.T,
-                np.array(coefficients)[: reactant_matrix.shape[1], None],
-            )
-            products = np.multiply(
-                product_matrix.T,
-                np.array(coefficients)[reactant_matrix.shape[1] :, None],
-            )
-            return np.allclose(
-                reactants.sum(axis=0), products.sum(axis=0), rtol=tolerance
-            )
+        n_reactants = reactant_matrix.shape[1]
+        n_products = product_matrix.shape[1]
 
-        except Exception:
+        if len(coefficients) != n_reactants + n_products:
             return False
+        if reactant_matrix.shape[0] != product_matrix.shape[0]:
+            return False
+
+        reactants = np.multiply(
+            reactant_matrix.T, np.array(coefficients)[:n_reactants, None]
+        )
+        products = np.multiply(
+            product_matrix.T, np.array(coefficients)[n_reactants:, None]
+        )
+        return bool(
+            np.allclose(reactants.sum(axis=0), products.sum(axis=0), rtol=tolerance)
+        )
 
     def _calculate_by_method(self, method: str) -> list[float | int] | list[int]:
         """
@@ -133,49 +135,55 @@ class Balancer(BalancingAlgorithms):
             ValueError if method is not found. <br />
             [BalancingError][chemsynthcalc.chem_errors.BalancingError] if can't balance reaction by specified method.
         """
-        match method:
-            case "inv":
-                coefficients: list[float] = np.round(
-                    self._inv_algorithm(), decimals=self.round_precision
-                ).tolist()
+        if method not in ("inv", "gpinv", "ppinv", "comb"):
+            raise ValueError(f"No method {method}")
 
-            case "gpinv":
-                coefficients: list[float] = np.round(
-                    self._gpinv_algorithm(), decimals=self.round_precision + 2
-                ).tolist()
+        try:
+            match method:
+                case "inv":
+                    coefficients: list[float] = np.round(
+                        self._inv_algorithm(), decimals=self.round_precision
+                    ).tolist()
 
-            case "ppinv":
-                coefficients: list[float] = np.round(
-                    self._ppinv_algorithm(), decimals=self.round_precision + 2
-                ).tolist()
+                case "gpinv":
+                    coefficients = np.round(
+                        self._gpinv_algorithm(), decimals=self.round_precision + 2
+                    ).tolist()
 
-            case "comb":
-                res: npt.NDArray[np.int32] | None = self._comb_algorithm()
-                if res is not None:
+                case "ppinv":
+                    coefficients = np.round(
+                        self._ppinv_algorithm(), decimals=self.round_precision + 2
+                    ).tolist()
+
+                case _:  # "comb"
+                    res: npt.NDArray[np.int32] | None = self._comb_algorithm()
+                    if res is None:
+                        raise BalancingError(
+                            f"Can't balance reaction by {method} method"
+                        )
                     return res.tolist()
-                else:
-                    raise BalancingError(f"Can't balance reaction by {method} method")
 
-            case _:
-                raise ValueError(f"No method {method}")
-
-        if (
-            Balancer.is_reaction_balanced(
-                self.reactant_matrix, self.product_matrix, coefficients
-            )
-            and all(x > 0 for x in coefficients)
-            and len(coefficients) == self.reaction_matrix.shape[1]
-        ):
-            if self.intify:
-                intified = self._intify_coefficients(coefficients, self.coef_limit)
-                if all(x < self.coef_limit for x in intified):
-                    return intified
+            if (
+                Balancer.is_reaction_balanced(
+                    self.reactant_matrix, self.product_matrix, coefficients
+                )
+                and all(x > 0 for x in coefficients)
+                and len(coefficients) == self.reaction_matrix.shape[1]
+            ):
+                if self.intify:
+                    intified = self._intify_coefficients(coefficients, self.coef_limit)
+                    if all(x < self.coef_limit for x in intified):
+                        return intified
+                    else:
+                        return coefficients
                 else:
                     return coefficients
             else:
-                return coefficients
-        else:
-            raise BalancingError(f"Can't balance reaction by {method} method")
+                raise BalancingError(f"Can't balance reaction by {method} method")
+        except BalancingError:
+            raise
+        except (ValueError, IndexError, ZeroDivisionError) as exc:
+            raise BalancingError(f"Can't balance reaction by {method} method") from exc
 
     def inv(self) -> list[float | int] | list[int]:
         """
@@ -227,15 +235,17 @@ class Balancer(BalancingAlgorithms):
         Raise:
             [BalancingError][chemsynthcalc.chem_errors.BalancingError] if can't balance reaction by any method.
         """
-        try:
-            return (self.inv(), "inverse")
-        except Exception:
-            pass
-        try:
-            return (self.gpinv(), "general pseudoinverse")
-        except Exception:
-            pass
-        try:
-            return (self.ppinv(), "partial pseudoinverse")
-        except Exception:
-            raise BalancingError("Can't balance this reaction by any method")
+        errors: list[BalancingError] = []
+        for method, label in (
+            ("inv", "inverse"),
+            ("gpinv", "general pseudoinverse"),
+            ("ppinv", "partial pseudoinverse"),
+        ):
+            try:
+                return (self._calculate_by_method(method), label)
+            except BalancingError as exc:
+                errors.append(exc)
+
+        raise BalancingError(
+            "Can't balance this reaction by any method"
+        ) from errors[-1]
