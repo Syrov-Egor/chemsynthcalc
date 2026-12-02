@@ -1,4 +1,4 @@
-from functools import lru_cache
+from functools import cached_property
 
 from .chem_output import ChemicalOutput
 from .formula_parser import ChemicalFormulaParser
@@ -58,7 +58,6 @@ class ChemicalFormula:
         return f"ChemicalFormula('{self.formula}', {self.precision})"
 
     @property
-    @lru_cache(maxsize=1)
     def formula(self) -> str:
         """
         A string of chemical formula.
@@ -73,8 +72,7 @@ class ChemicalFormula:
         """
         return self.initial_formula
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def parsed_formula(self) -> dict[str, float]:
         """
         Formula parsed into dictionary keeping the initial atom order.
@@ -90,8 +88,7 @@ class ChemicalFormula:
         parsed: dict[str, float] = ChemicalFormulaParser(self.formula).parse_formula()
         return round_dict_content(parsed, self.precision, plus=3)
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def molar_mass(self) -> float:
         """
         Molar mass of the compound.
@@ -110,8 +107,7 @@ class ChemicalFormula:
             self.precision,
         )
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def mass_percent(self) -> dict[str, float]:
         """
         The percentage of mass of atoms in the formula.
@@ -129,8 +125,7 @@ class ChemicalFormula:
         output = MolarMassCalculation(self.parsed_formula).calculate_mass_percent()
         return round_dict_content(output, self.precision)
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def atomic_percent(self) -> dict[str, float]:
         """
         Atomic percents of atoms in the formula.
@@ -149,8 +144,7 @@ class ChemicalFormula:
         output = MolarMassCalculation(self.parsed_formula).calculate_atomic_percent()
         return round_dict_content(output, self.precision)
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def oxide_percent(self) -> dict[str, float]:
         """
         Oxide percents of metals in formula. Custom oxide formulas can be provided
@@ -175,8 +169,7 @@ class ChemicalFormula:
         )
         return round_dict_content(output, self.precision)
 
-    @property
-    @lru_cache(maxsize=1)
+    @cached_property
     def output_results(self) -> dict[str, object]:
         """
         Dictionary of the calculation result output for class.
